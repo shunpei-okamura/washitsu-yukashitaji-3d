@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>実家 和室 床下地 3D</title>
-<meta name="claude:search" content="和室6帖を洋室化する床の構造3Dモデル。布基礎・土台・壁、鋼製束、大引と両側の添え材、部分的に添え垂木を並べた下の材、下の材、寝かせた垂木枠、断熱材、構造用合板、三層オークフローリングを木目付きで表示し、回転・分解・切り欠きで確認できる。部材に触れると名前と寸法が出る。施工図の構造パース。">
+<meta name="claude:search" content="和室6帖を洋室化する床の構造3Dモデル。布基礎・土台・壁、鋼製束、大引と両側の添え材、13本に増やした下の材、下の材、寝かせた垂木枠、断熱材、構造用合板、三層オークフローリングを木目付きで表示し、回転・分解・切り欠きで確認できる。部材に触れると名前と寸法が出る。施工図の構造パース。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}
 </style>
 <header>
 <h1>実家 和室 床下地 3D</h1>
-<p class="sub">3540×2640　床高は大引上端から115mm（添え材の上端を大引より16高く）　上の枠は垂木を寝かせて高さ30　大引・束・壁際の受けは仮　下の材は、たわみが大きい両端スパンの中央だけ添え垂木を並べて幅60（たわみ対策）</p>
+<p class="sub">3540×2640　床高は大引上端から115mm（添え材の上端を大引より16高く）　上の枠は垂木を寝かせて高さ30　大引・束・壁際の受けは仮　下の材は13本（ピッチ292）、上の枠は1本ずつ、合板は長手を90度回して張る</p>
 </header>
 
 <style>
@@ -87,16 +87,394 @@ aside h2{font-size:15px;margin:0 0 8px}
       </dl>
     </div>
     <div class="spec">
-      <h3>下の材の添え垂木（たわみ補強）</h3>
+      <h3>下の材の補強（垂木24本の振り直し）</h3>
       <dl>
-        <dt>材</dt><dd>垂木40×30×3000（赤松）×4本を600に切る（14片使用）。大引・間柱材は増やさない</dd>
-        <dt>位置</dt><dd>下の材L02〜L08の両端スパン中央（奥からz=140〜740、1900〜2500）。大引の実測後に確定</dd>
-        <dt>納まり</dt><dd>下の材の隣に縦使いで並べて幅60×高さ40。ボンド＋ビス65@150</dd>
-        <dt>効果</dt><dd>法定荷重で最大たわみ2.7→1.5mm（L/329→L/595）</dd>
+        <dt>下の材</dt><dd>30×40×2640を13本（x=15から292.5ピッチ）。垂木11本＋間柱材30×105×3000を縦に2つ割りした2本（壁際L01・L13用）</dd>
+        <dt>上の枠</dt><dd>垂木13本。ダブルにせず1本ずつ（A・B・C・D計45片超を図面の下に一覧）</dd>
+        <dt>効果</dt><dd>最大たわみ2.7→1.7mm（L/329→L/512）、応力9.0→5.8N/mm²。クリープ込み3.4mm（基準3.5mm）</dd>
+        <dt>合板</dt><dd>長手をz方向に90度回転。表面の木目が下地と直角になり、弱軸の6.1→強軸の2.2mm（集中荷重1kN）</dd>
+        <dt>接着</dt><dd>合板は床ボンド＋ビス35@150。計算には入れていない余裕</dd>
         <dt>平板</dt><dd>大引用は300角（反力約1.8kN）</dd>
       </dl>
     </div>
   </aside>
+</div>
+
+<style>
+.doc{padding:8px max(4vw,16px) 40px;display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px;overflow:hidden}
+.card h2{font-size:17px;margin:0 0 6px}.card p{margin:4px 0 10px;color:var(--mute);font-size:13px}
+.dg{width:100%;height:auto;display:block}
+.dg .ply{fill:#e3c48e;fill-opacity:.35;stroke:#b48a5a;stroke-width:.5}
+.dg .low{fill:#dcbf8d;stroke:#7a5a2c;stroke-width:.6;fill-opacity:.9}
+.dg .up{fill:#e2c79a;stroke:#7a5a2c;stroke-width:.6;fill-opacity:.55}
+.dg .dd{fill:#9bb6c6;stroke:#456;stroke-width:.4;fill-opacity:.8}
+.dg .jt{fill:#c8371e}.dg .sm{stroke:#c8371e;stroke-width:1.6;stroke-dasharray:6 3}
+.dg .oo{stroke:#444;stroke-width:1.4;stroke-dasharray:2 4}
+.dg .tx{fill:var(--ink);font-family:inherit}.dg .s{font-size:10px}.dg .big{font-size:13px;fill-opacity:.8}
+.dg .bd{fill:none;stroke:var(--mute);stroke-width:.8}
+.dg .pa{fill:#f0c9a0;stroke:#7a5a2c;stroke-width:.4}.dg .pb{fill:#e2c79a;stroke:#7a5a2c;stroke-width:.4}.dg .pc{fill:#cfa56b;stroke:#7a5a2c;stroke-width:.4}.dg .pd{fill:#9bb6c6;stroke:#456;stroke-width:.4}.dg .pl{fill:#dcbf8d;stroke:#7a5a2c;stroke-width:.4}.dg .ply2{fill:#e3c48e;stroke:#b48a5a;stroke-width:.6}
+.card table{border-collapse:collapse;width:100%;font-size:13px}
+.card th,.card td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.card th{color:var(--mute);font-weight:700;white-space:nowrap}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:2px 0 8px}
+</style>
+<div class="doc">
+<section class="card"><h2>① 平面の割付図（真上から・手前=z0）</h2>
+<p>下の材13本（x=15から292.5ピッチ）の上に、上の枠を1本ずつ直交して載せ、その上に合板を長手をz方向にして張る。朱の点線＝合板の継ぎ目、朱の丸＝上の枠の継ぎ目（下の材の真上に置く）。青＝合板の継ぎ目を受ける縦つなぎ（40幅）。点線＝大引（位置は12/13実測前の仮）。</p>
+<svg viewBox="0 0 996 783" role="img" aria-label="和室の床下地の平面割付図" class="dg">
+<rect x="20.0" y="20.0" width="245.7" height="491.4" class="ply"/>
+<rect x="20.0" y="511.4" width="245.7" height="221.4" class="ply"/>
+<rect x="265.7" y="20.0" width="245.7" height="221.4" class="ply"/>
+<rect x="265.7" y="241.4" width="245.7" height="491.4" class="ply"/>
+<rect x="511.4" y="20.0" width="245.7" height="491.4" class="ply"/>
+<rect x="511.4" y="511.4" width="245.7" height="221.4" class="ply"/>
+<rect x="757.1" y="20.0" width="218.7" height="221.4" class="ply"/>
+<rect x="757.1" y="241.4" width="218.7" height="491.4" class="ply"/>
+<rect x="20.0" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="24.1" y="746.8" class="tx s" text-anchor="middle">L01</text>
+<rect x="99.0" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="103.0" y="746.8" class="tx s" text-anchor="middle">L02</text>
+<rect x="178.0" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="182.0" y="746.8" class="tx s" text-anchor="middle">L03</text>
+<rect x="256.9" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="261.0" y="746.8" class="tx s" text-anchor="middle">L04</text>
+<rect x="335.9" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="340.0" y="746.8" class="tx s" text-anchor="middle">L05</text>
+<rect x="414.9" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="418.9" y="746.8" class="tx s" text-anchor="middle">L06</text>
+<rect x="493.9" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="497.9" y="746.8" class="tx s" text-anchor="middle">L07</text>
+<rect x="572.8" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="576.9" y="746.8" class="tx s" text-anchor="middle">L08</text>
+<rect x="651.8" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="655.9" y="746.8" class="tx s" text-anchor="middle">L09</text>
+<rect x="730.8" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="734.8" y="746.8" class="tx s" text-anchor="middle">L10</text>
+<rect x="809.8" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="813.8" y="746.8" class="tx s" text-anchor="middle">L11</text>
+<rect x="888.7" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="892.8" y="746.8" class="tx s" text-anchor="middle">L12</text>
+<rect x="967.7" y="20.0" width="8.1" height="712.8" class="low"/>
+<text x="971.8" y="746.8" class="tx s" text-anchor="middle">L13</text>
+<rect x="20.0" y="20.0" width="955.8" height="10.8" class="up"/>
+<rect x="30.8" y="128.0" width="934.2" height="10.8" class="up"/>
+<rect x="30.8" y="236.0" width="934.2" height="10.8" class="up"/>
+<rect x="30.8" y="325.9" width="934.2" height="10.8" class="up"/>
+<rect x="30.8" y="416.1" width="934.2" height="10.8" class="up"/>
+<rect x="30.8" y="506.0" width="934.2" height="10.8" class="up"/>
+<rect x="30.8" y="614.0" width="934.2" height="10.8" class="up"/>
+<rect x="20.0" y="722.0" width="955.8" height="10.8" class="up"/>
+<rect x="260.3" y="30.8" width="10.8" height="97.2" class="dd"/>
+<rect x="506.0" y="30.8" width="10.8" height="97.2" class="dd"/>
+<rect x="751.7" y="30.8" width="10.8" height="97.2" class="dd"/>
+<rect x="260.3" y="138.8" width="10.8" height="97.2" class="dd"/>
+<rect x="506.0" y="138.8" width="10.8" height="97.2" class="dd"/>
+<rect x="751.7" y="138.8" width="10.8" height="97.2" class="dd"/>
+<rect x="260.3" y="246.8" width="10.8" height="79.1" class="dd"/>
+<rect x="506.0" y="246.8" width="10.8" height="79.1" class="dd"/>
+<rect x="751.7" y="246.8" width="10.8" height="79.1" class="dd"/>
+<rect x="260.3" y="336.7" width="10.8" height="79.4" class="dd"/>
+<rect x="506.0" y="336.7" width="10.8" height="79.4" class="dd"/>
+<rect x="751.7" y="336.7" width="10.8" height="79.4" class="dd"/>
+<rect x="260.3" y="426.9" width="10.8" height="79.1" class="dd"/>
+<rect x="506.0" y="426.9" width="10.8" height="79.1" class="dd"/>
+<rect x="751.7" y="426.9" width="10.8" height="79.1" class="dd"/>
+<rect x="260.3" y="516.8" width="10.8" height="97.2" class="dd"/>
+<rect x="506.0" y="516.8" width="10.8" height="97.2" class="dd"/>
+<rect x="751.7" y="516.8" width="10.8" height="97.2" class="dd"/>
+<rect x="260.3" y="624.8" width="10.8" height="97.2" class="dd"/>
+<rect x="506.0" y="624.8" width="10.8" height="97.2" class="dd"/>
+<rect x="751.7" y="624.8" width="10.8" height="97.2" class="dd"/>
+<rect x="20.0" y="30.8" width="10.8" height="691.2" class="up"/><rect x="965.0" y="30.8" width="10.8" height="691.2" class="up"/>
+<circle cx="734.8" cy="25.4" r="5" class="jt"/>
+<circle cx="261.0" cy="133.4" r="5" class="jt"/>
+<circle cx="497.9" cy="241.4" r="5" class="jt"/>
+<circle cx="655.9" cy="331.3" r="5" class="jt"/>
+<circle cx="340.0" cy="421.5" r="5" class="jt"/>
+<circle cx="182.0" cy="511.4" r="5" class="jt"/>
+<circle cx="813.8" cy="619.4" r="5" class="jt"/>
+<circle cx="576.9" cy="727.4" r="5" class="jt"/>
+<line x1="265.7" y1="20.0" x2="265.7" y2="732.8" class="sm"/>
+<line x1="511.4" y1="20.0" x2="511.4" y2="732.8" class="sm"/>
+<line x1="757.1" y1="20.0" x2="757.1" y2="732.8" class="sm"/>
+<line x1="20.0" y1="511.4" x2="265.7" y2="511.4" class="sm"/>
+<line x1="265.7" y1="241.4" x2="511.4" y2="241.4" class="sm"/>
+<line x1="511.4" y1="511.4" x2="757.1" y2="511.4" class="sm"/>
+<line x1="757.1" y1="241.4" x2="975.8" y2="241.4" class="sm"/>
+<line x1="20.0" y1="257.6" x2="975.8" y2="257.6" class="oo"/><text x="971.8" y="253.6" class="tx s" text-anchor="end">大引（仮 z=880）</text>
+<line x1="20.0" y1="495.2" x2="975.8" y2="495.2" class="oo"/><text x="971.8" y="491.2" class="tx s" text-anchor="end">大引（仮 z=1760）</text>
+<text x="142.9" y="269.7" class="tx big" text-anchor="middle">910×1820</text>
+<text x="142.9" y="626.1" class="tx big" text-anchor="middle">910×820</text>
+<text x="388.6" y="134.7" class="tx big" text-anchor="middle">910×820</text>
+<text x="388.6" y="491.1" class="tx big" text-anchor="middle">910×1820</text>
+<text x="634.2" y="269.7" class="tx big" text-anchor="middle">910×1820</text>
+<text x="634.2" y="626.1" class="tx big" text-anchor="middle">910×820</text>
+<text x="866.5" y="134.7" class="tx big" text-anchor="middle">810×820</text>
+<text x="866.5" y="491.1" class="tx big" text-anchor="middle">810×1820</text>
+</svg></section>
+<section class="card"><h2>② 垂木・間柱材の木取り図（3m材24本＋30×105の1本）</h2>
+<p>刃厚3mmを見込んだ割付。下の材L02〜L12は垂木11本から2640を1本ずつ。壁際のL01・L13は間柱材30×105×3000を縦に2つ割り（30×40）して取る。上の枠は垂木13本（U01〜U13）と、各材の余り357mmの端材から取る。</p>
+<svg viewBox="0 0 1000 926" role="img" aria-label="垂木の木取り図" class="dg"><text x="4" y="19" class="tx s">L02用</text>
+<rect x="60" y="6" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="6" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="19" class="tx s" text-anchor="middle">L02 下の材 2640</text>
+<text x="876.0" y="19" class="tx s">余り357→端材</text>
+<text x="4" y="43" class="tx s">L03用</text>
+<rect x="60" y="30" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="30" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="43" class="tx s" text-anchor="middle">L03 下の材 2640</text>
+<text x="876.0" y="43" class="tx s">余り357→端材</text>
+<text x="4" y="67" class="tx s">L04用</text>
+<rect x="60" y="54" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="54" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="67" class="tx s" text-anchor="middle">L04 下の材 2640</text>
+<text x="876.0" y="67" class="tx s">余り357→端材</text>
+<text x="4" y="91" class="tx s">L05用</text>
+<rect x="60" y="78" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="78" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="91" class="tx s" text-anchor="middle">L05 下の材 2640</text>
+<text x="876.0" y="91" class="tx s">余り357→端材</text>
+<text x="4" y="115" class="tx s">L06用</text>
+<rect x="60" y="102" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="102" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="115" class="tx s" text-anchor="middle">L06 下の材 2640</text>
+<text x="876.0" y="115" class="tx s">余り357→端材</text>
+<text x="4" y="139" class="tx s">L07用</text>
+<rect x="60" y="126" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="126" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="139" class="tx s" text-anchor="middle">L07 下の材 2640</text>
+<text x="876.0" y="139" class="tx s">余り357→端材</text>
+<text x="4" y="163" class="tx s">L08用</text>
+<rect x="60" y="150" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="150" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="163" class="tx s" text-anchor="middle">L08 下の材 2640</text>
+<text x="876.0" y="163" class="tx s">余り357→端材</text>
+<text x="4" y="187" class="tx s">L09用</text>
+<rect x="60" y="174" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="174" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="187" class="tx s" text-anchor="middle">L09 下の材 2640</text>
+<text x="876.0" y="187" class="tx s">余り357→端材</text>
+<text x="4" y="211" class="tx s">L10用</text>
+<rect x="60" y="198" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="198" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="211" class="tx s" text-anchor="middle">L10 下の材 2640</text>
+<text x="876.0" y="211" class="tx s">余り357→端材</text>
+<text x="4" y="235" class="tx s">L11用</text>
+<rect x="60" y="222" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="222" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="235" class="tx s" text-anchor="middle">L11 下の材 2640</text>
+<text x="876.0" y="235" class="tx s">余り357→端材</text>
+<text x="4" y="259" class="tx s">L12用</text>
+<rect x="60" y="246" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="246" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="259" class="tx s" text-anchor="middle">L12 下の材 2640</text>
+<text x="876.0" y="259" class="tx s">余り357→端材</text>
+<text x="4" y="283" class="tx s">間柱30×105</text>
+<rect x="60" y="270" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="270" width="712.8" height="18" class="pl"/>
+<text x="416.4" y="283" class="tx s" text-anchor="middle">L01 30×40×2640</text>
+<text x="876.0" y="283" class="tx s">2つ割り→L01・L13用（2本）</text>
+<text x="4" y="307" class="tx s">U01</text>
+<rect x="60" y="294" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="294" width="783.0" height="18" class="pb"/>
+<text x="451.5" y="307" class="tx s" text-anchor="middle">B5右</text>
+<text x="876.0" y="307" class="tx s">余り100</text>
+<text x="4" y="331" class="tx s">U02</text>
+<rect x="60" y="318" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="318" width="783.0" height="18" class="pb"/>
+<text x="451.5" y="331" class="tx s" text-anchor="middle">B6左</text>
+<text x="876.0" y="331" class="tx s">余り100</text>
+<text x="4" y="355" class="tx s">U03</text>
+<rect x="60" y="342" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="342" width="715.0" height="18" class="pa"/>
+<text x="417.5" y="355" class="tx s" text-anchor="middle">A手前左</text>
+<rect x="775.8" y="342" width="79.4" height="18" class="pd"/>
+<text x="815.5" y="355" class="tx s" text-anchor="middle">D910-4</text>
+<text x="876.0" y="355" class="tx s">余り55</text>
+<text x="4" y="379" class="tx s">U04</text>
+<rect x="60" y="366" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="366" width="704.2" height="18" class="pb"/>
+<text x="412.1" y="379" class="tx s" text-anchor="middle">B1右</text>
+<rect x="765.0" y="366" width="97.2" height="18" class="pd"/>
+<text x="813.6" y="379" class="tx s" text-anchor="middle">D910-1</text>
+<text x="876.0" y="379" class="tx s">余り29</text>
+<text x="4" y="403" class="tx s">U05</text>
+<rect x="60" y="390" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="390" width="691.2" height="18" class="pc"/>
+<text x="405.6" y="403" class="tx s" text-anchor="middle">C左</text>
+<rect x="752.0" y="390" width="97.2" height="18" class="pd"/>
+<text x="800.6" y="403" class="tx s" text-anchor="middle">D1820-1</text>
+<text x="876.0" y="403" class="tx s">余り77</text>
+<text x="4" y="427" class="tx s">U06</text>
+<rect x="60" y="414" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="414" width="691.2" height="18" class="pc"/>
+<text x="405.6" y="427" class="tx s" text-anchor="middle">C右</text>
+<rect x="752.0" y="414" width="97.2" height="18" class="pd"/>
+<text x="800.6" y="427" class="tx s" text-anchor="middle">D2730-1</text>
+<text x="876.0" y="427" class="tx s">余り77</text>
+<text x="4" y="451" class="tx s">U07</text>
+<rect x="60" y="438" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="438" width="625.1" height="18" class="pb"/>
+<text x="372.5" y="451" class="tx s" text-anchor="middle">B3左</text>
+<rect x="685.9" y="438" width="151.2" height="18" class="pb"/>
+<text x="761.5" y="451" class="tx s" text-anchor="middle">B5左</text>
+<text x="876.0" y="451" class="tx s">余り122</text>
+<text x="4" y="475" class="tx s">U08</text>
+<rect x="60" y="462" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="462" width="625.1" height="18" class="pb"/>
+<text x="372.5" y="475" class="tx s" text-anchor="middle">B4右</text>
+<rect x="685.9" y="462" width="151.2" height="18" class="pb"/>
+<text x="761.5" y="475" class="tx s" text-anchor="middle">B6右</text>
+<text x="876.0" y="475" class="tx s">余り122</text>
+<text x="4" y="499" class="tx s">U09</text>
+<rect x="60" y="486" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="486" width="556.7" height="18" class="pa"/>
+<text x="338.4" y="499" class="tx s" text-anchor="middle">A奥左</text>
+<rect x="617.6" y="486" width="240.8" height="18" class="pa"/>
+<text x="738.0" y="499" class="tx s" text-anchor="middle">A手前右</text>
+<text x="876.0" y="499" class="tx s">余り43</text>
+<text x="4" y="523" class="tx s">U10</text>
+<rect x="60" y="510" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="510" width="467.1" height="18" class="pb"/>
+<text x="293.6" y="523" class="tx s" text-anchor="middle">B2左</text>
+<rect x="527.9" y="510" width="309.2" height="18" class="pb"/>
+<text x="682.5" y="523" class="tx s" text-anchor="middle">B3右</text>
+<text x="876.0" y="523" class="tx s">余り122</text>
+<text x="4" y="547" class="tx s">U11</text>
+<rect x="60" y="534" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="534" width="467.1" height="18" class="pb"/>
+<text x="293.6" y="547" class="tx s" text-anchor="middle">B2右</text>
+<rect x="527.9" y="534" width="309.2" height="18" class="pb"/>
+<text x="682.5" y="547" class="tx s" text-anchor="middle">B4左</text>
+<text x="876.0" y="547" class="tx s">余り122</text>
+<text x="4" y="571" class="tx s">U12</text>
+<rect x="60" y="558" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="558" width="399.1" height="18" class="pa"/>
+<text x="259.5" y="571" class="tx s" text-anchor="middle">A奥右</text>
+<rect x="459.9" y="558" width="230.0" height="18" class="pb"/>
+<text x="574.9" y="571" class="tx s" text-anchor="middle">B1左</text>
+<rect x="690.7" y="558" width="97.2" height="18" class="pd"/>
+<text x="739.3" y="571" class="tx s" text-anchor="middle">D910-2</text>
+<rect x="788.7" y="558" width="79.4" height="18" class="pd"/>
+<text x="828.4" y="571" class="tx s" text-anchor="middle">D1820-4</text>
+<text x="876.0" y="571" class="tx s">余り7</text>
+<text x="4" y="595" class="tx s">U13</text>
+<rect x="60" y="582" width="810.0" height="18" class="bd"/>
+<rect x="60.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="108.6" y="595" class="tx s" text-anchor="middle">D1820-2</text>
+<rect x="158.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="206.6" y="595" class="tx s" text-anchor="middle">D2730-2</text>
+<rect x="256.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="304.6" y="595" class="tx s" text-anchor="middle">D910-6</text>
+<rect x="354.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="402.6" y="595" class="tx s" text-anchor="middle">D1820-6</text>
+<rect x="452.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="500.6" y="595" class="tx s" text-anchor="middle">D2730-6</text>
+<rect x="550.0" y="582" width="97.2" height="18" class="pd"/>
+<text x="598.6" y="595" class="tx s" text-anchor="middle">D910-7</text>
+<rect x="648.1" y="582" width="97.2" height="18" class="pd"/>
+<text x="696.7" y="595" class="tx s" text-anchor="middle">D1820-7</text>
+<rect x="746.1" y="582" width="97.2" height="18" class="pd"/>
+<text x="794.7" y="595" class="tx s" text-anchor="middle">D2730-7</text>
+<text x="876.0" y="595" class="tx s">余り99</text>
+<text x="4" y="619" class="tx s">端材01</text>
+<rect x="60" y="606" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="606" width="79.4" height="18" class="pd"/>
+<text x="99.7" y="619" class="tx s" text-anchor="middle">D2730-4</text>
+<text x="162.4" y="619" class="tx s"></text>
+<text x="4" y="643" class="tx s">端材02</text>
+<rect x="60" y="630" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="630" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="643" class="tx s" text-anchor="middle">D910-3</text>
+<text x="162.4" y="643" class="tx s"></text>
+<text x="4" y="667" class="tx s">端材03</text>
+<rect x="60" y="654" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="654" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="667" class="tx s" text-anchor="middle">D1820-3</text>
+<text x="162.4" y="667" class="tx s"></text>
+<text x="4" y="691" class="tx s">端材04</text>
+<rect x="60" y="678" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="678" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="691" class="tx s" text-anchor="middle">D2730-3</text>
+<text x="162.4" y="691" class="tx s"></text>
+<text x="4" y="715" class="tx s">端材05</text>
+<rect x="60" y="702" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="702" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="715" class="tx s" text-anchor="middle">D910-5</text>
+<text x="162.4" y="715" class="tx s"></text>
+<text x="4" y="739" class="tx s">端材06</text>
+<rect x="60" y="726" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="726" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="739" class="tx s" text-anchor="middle">D1820-5</text>
+<text x="162.4" y="739" class="tx s"></text>
+<text x="4" y="763" class="tx s">端材07</text>
+<rect x="60" y="750" width="96.4" height="18" class="bd"/>
+<rect x="60.0" y="750" width="79.1" height="18" class="pd"/>
+<text x="99.6" y="763" class="tx s" text-anchor="middle">D2730-5</text>
+<text x="162.4" y="763" class="tx s"></text>
+<text x="4" y="787" class="tx s">端材08</text>
+<rect x="60" y="774" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="787" class="tx s">予備（継ぎ目の添え木350など）</text>
+<text x="4" y="811" class="tx s">端材09</text>
+<rect x="60" y="798" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="811" class="tx s">予備（継ぎ目の添え木350など）</text>
+<text x="4" y="835" class="tx s">端材10</text>
+<rect x="60" y="822" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="835" class="tx s">予備（継ぎ目の添え木350など）</text>
+<text x="4" y="859" class="tx s">端材11</text>
+<rect x="60" y="846" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="859" class="tx s">予備（継ぎ目の添え木350など）</text>
+<text x="4" y="883" class="tx s">端材12</text>
+<rect x="60" y="870" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="883" class="tx s">予備（継ぎ目の添え木350など）</text>
+<text x="4" y="907" class="tx s">端材13</text>
+<rect x="60" y="894" width="96.4" height="18" class="bd"/>
+<text x="162.4" y="907" class="tx s">予備（継ぎ目の添え木350など）</text></svg></section>
+<section class="card"><h2>③ 構造用合板15mm 1820×910 6枚の取り合い</h2>
+<p>列1〜3は幅910、列4は幅810。各列の継ぎ目は交互にz=1820と820。820×910は1枚から2片取れる。④⑤⑥で端材の使い回しを含め、6枚ちょうど。</p>
+<svg viewBox="0 0 1160 470" role="img" aria-label="構造用合板の取り合い" class="dg"><text x="10" y="18" class="tx s">①全判 1820×910（列1・z0〜1820）</text>
+<rect x="10" y="22" width="364.0" height="182.0" class="bd"/>
+<rect x="10.0" y="22.0" width="364.0" height="182.0" class="ply2"/><text x="192.0" y="117.0" class="tx s" text-anchor="middle">1820×910</text>
+<text x="390" y="18" class="tx s">②全判（列3・z0〜1820）</text>
+<rect x="390" y="22" width="364.0" height="182.0" class="bd"/>
+<rect x="390.0" y="22.0" width="364.0" height="182.0" class="ply2"/><text x="572.0" y="117.0" class="tx s" text-anchor="middle">1820×910</text>
+<text x="770" y="18" class="tx s">③全判（列2・z820〜2640）</text>
+<rect x="770" y="22" width="364.0" height="182.0" class="bd"/>
+<rect x="770.0" y="22.0" width="364.0" height="182.0" class="ply2"/><text x="952.0" y="117.0" class="tx s" text-anchor="middle">1820×910</text>
+<text x="10" y="246" class="tx s">④820×910を2枚（列1・列3の奥）</text>
+<rect x="10" y="250" width="364.0" height="182.0" class="bd"/>
+<rect x="10.0" y="250.0" width="164.0" height="182.0" class="ply2"/><text x="92.0" y="345.0" class="tx s" text-anchor="middle">820×910</text>
+<rect x="174.6" y="250.0" width="164.0" height="182.0" class="ply2"/><text x="256.6" y="345.0" class="tx s" text-anchor="middle">820×910</text>
+<text x="390" y="246" class="tx s">⑤820×910（列2の手前）＋820×810（列4の手前）</text>
+<rect x="390" y="250" width="364.0" height="182.0" class="bd"/>
+<rect x="390.0" y="250.0" width="164.0" height="182.0" class="ply2"/><text x="472.0" y="345.0" class="tx s" text-anchor="middle">820×910</text>
+<rect x="554.6" y="250.0" width="164.0" height="162.0" class="ply2"/><text x="636.6" y="335.0" class="tx s" text-anchor="middle">820×810</text>
+<text x="770" y="246" class="tx s">⑥幅810に縦挽き 1820×810（列4・z820〜2640）</text>
+<rect x="770" y="250" width="364.0" height="182.0" class="bd"/>
+<rect x="770.0" y="250.0" width="364.0" height="162.0" class="ply2"/><text x="952.0" y="335.0" class="tx s" text-anchor="middle">1820×810</text></svg></section>
+<section class="card"><h2>④ 必要材料リスト（2026-12-11の13本案）</h2>
+<p>搬入済みの材料だけで構造が組める。購入が必要なのは合板3枚・束と平板・ビス類など。大引の位置・高さは12/13の実測後に確定。</p>
+<table><thead><tr><th>材料</th><th>必要量</th><th>手元</th><th>不足・購入</th><th>用途・備考</th></tr></thead><tbody>
+<tr><td>垂木 40×30×3000（赤松）</td><td>24本</td><td>24本</td><td>0</td><td>下の材L02〜L12＝11本、上の枠13本。予備なし（端材13個が予備）</td></tr>
+<tr><td>間柱材 30×105×3000</td><td>1本</td><td>1本</td><td>0</td><td>縦に2つ割りして30×40×3000×2。L01・L13（壁際、受け持ち半分）と各357の端材2つ</td></tr>
+<tr><td>垂木の端材 約357</td><td>13個</td><td>（加工後）</td><td>0</td><td>縦つなぎDの293寸法に7個使用、残り6個は継ぎ目の添え木350や調整用</td></tr>
+<tr><td>構造用合板 15mm 1820×910</td><td>6枚</td><td>3枚</td><td><b>3枚</b></td><td>上の割付③のとおり。12mm×4・5mm×1は余り（パッキン・調整用）</td></tr>
+<tr><td>添え材 45×105×3000</td><td>3本</td><td>3本</td><td>0</td><td>大引2本分（3000×2、540×2）。両サイドの受けは12/13実測で判断</td></tr>
+<tr><td>鋼製束＋平板300角</td><td>8本＋8枚</td><td>0</td><td><b>8本・8枚</b></td><td>高さは12/13実測後。平板は反力約1.8kN</td></tr>
+<tr><td>パッキン</td><td>16mm×26か所</td><td>12mm合板の余り</td><td>薄パッキン1袋</td><td>下の材13本×大引2本。レベルは実測後</td></tr>
+<tr><td>断熱材（ミラフォーム等）30mm</td><td>6枚</td><td>当日持参</td><td>0</td><td>セルは幅293〜360×長さ750〜870、端材を使い回す</td></tr>
+<tr><td>コーススレッド65</td><td>約320本</td><td>手持ち</td><td>箱の中身を確認</td><td>下の材×上の枠の交点（13×8＝104か所×2）＋D端部42＋継ぎ目</td></tr>
+<tr><td>コーススレッド35（合板用）</td><td>約350本</td><td>手持ち</td><td>箱の中身を確認</td><td>枠の総延長約53m÷150ピッチ</td></tr>
+<tr><td>コーススレッド110（添え材留め）</td><td>20本</td><td>0</td><td><b>1小箱</b></td><td>大引1本に3本（両サイド込みで12本）</td></tr>
+<tr><td>床ボンド</td><td>4本（760ml級）</td><td>2本</td><td><b>2本</b></td><td>合板と枠の接着で一体化（剛性の余裕）。現物の容量を確認</td></tr>
+<tr><td>フローリング</td><td>9.35㎡</td><td>7ケース（10.5㎡）</td><td>0</td><td>PHFL0197、乱尺</td></tr>
+<tr><td>ステープル38〜45mm</td><td>1箱</td><td>要確認</td><td>1箱</td><td>フロアタッカーが無ければフロアビス38mm約300本</td></tr>
+<tr><td>防湿シート・気密テープ・ゼオライト</td><td>1m×15.4m・24m・112L</td><td>手配済・手持ち</td><td>0</td><td>12/18着</td></tr>
+<tr><td>巾木</td><td>3.65m×4本</td><td>0</td><td>12/28の余り次第</td><td>フローリング2つ割りで足りれば購入しない</td></tr>
+</tbody></table></section>
+<section class="card"><h2>⑤ 前提と注意</h2>
+<p>計算は赤松（E=9000、許容曲げ10.3N/mm²）、大引880等間隔（仮）、法定荷重1.8kN/m²。下の材のたわみは最大1.7mm（クリープ込み3.4mm、基準3.5mm）で、余裕が小さい。12/13に大引の間隔が900を超えると基準を超えるため、そのときは垂木を2本追加して両端スパン中央に添え垂木を縦使いで並べる。割図は本人の「カット寸法割図」が正本で、これは振り直しの提案。</p></section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -108,9 +486,10 @@ const W=3540,D=2640;
 const B=316;               // 添え材上端・下の材下端（大引上端+16）
 const L0=B,L1=B+40,U1=L1+30,P1=U1+15,F1=P1+14;   // 下の材/上の枠/合板/フローリング上端=415
 const OOBY=[880,1760],TSUKA=[450,1350,2250,3150];
-const LOW=[15,410,810,1265,1720,2175,2630,3085,3525];
-const RAILS=[410,800,840,1275,1710,1750,2185];
-const CELLS=[[40,390,[1720]],[430,780,[1720]],[860,1255,[810,2630]],[1295,1690,[810,2630]],[1770,2165,[1720]],[2205,2600,[1720]]];
+const LOW=Array.from({length:13},(_,k)=>15+292.5*k);
+const RAILS=[420,820,1153,1487,1820,2220];
+const CELLS=[[40,400],[440,800],[840,1133],[1173,1467],[1507,1800],[1840,2200],[2240,2600]];
+const SEAMS=[910,1820,2730];
 
 const LAYERS=[
  {name:'地盤・防湿シート・ゼオライト',c:'#8b6f4e',h:''},
@@ -118,7 +497,7 @@ const LAYERS=[
  {name:'鋼製束・平板',c:'#8d8d92',h:''},
  {name:'大引・添え材（片側）・ボルト',c:'#b48a5a',h:'90'},
  {name:'パッキン（大引の上）',c:'#333333',h:'16'},
- {name:'下の材（直交）＋添え垂木',c:'#dcbf8d',h:'40'},
+ {name:'下の材（直交・13本）',c:'#dcbf8d',h:'40'},
  {name:'上の枠（垂木を寝かせる）',c:'#e2c79a',h:'30'},
  {name:'ミラフォームλ 30',c:'#8ec5e0',h:'30'},
  {name:'構造用合板 15',c:'#e3c48e',h:'15'},
@@ -290,46 +669,39 @@ for(const z of OOBY){
 for(const z of OOBY)for(const x of LOW)
   box(4,x-30,x+30,300,B,z-40,z+40,M.pack,'樹脂パッキン','約16（12mm合板の余り＋薄いパッキン）。高さは添え材の上端で決まる',{edge:false});
 
-// ---------- 5 下の材 ----------
-LOW.forEach((x,i)=>box(5,x-15,x+15,L0,L1,0,D,M.lower,'下の材 '+(i+1),'30×40×2640・中心 x='+x,{end:M.end}));
+// ---------- 5 下の材（13本・ピッチ292.5） ----------
+LOW.forEach((x,i)=>box(5,x-15,x+15,L0,L1,0,D,M.lower,'下の材 L'+String(i+1).padStart(2,'0'),'30×40×2640・中心 x='+x+((i==0||i==12)?'（壁際・間柱材から木挽き）':''),{end:M.end}));
 
-// 添え垂木：たわみが大きい両端スパンの中央だけ、L02〜L08の隣に縦使いで並べて幅60（長さ600）
-LOW.forEach((x,i)=>{if(i<1||i>LOW.length-2)return;
-  for(const z0 of [140,D-740])
-    box(5,x+15,x+45,L0,L1,z0,z0+600,M.lower,'添え垂木 '+i+(z0<1000?'（奥側）':'（手前側）'),'30×40×600（赤松）・下の材に添えて幅60・ボンド＋ビス65@150',{end:M.end});});
-
-// ---------- 6 上の枠 ----------
+// ---------- 6 上の枠（1本ずつ・垂木を寝かせる） ----------
 const box6=(x0,x1,y0,y1,z0,z1,m,n,sz,o)=>box(6,x0,x1,y0,y1,z0,z1,m,n,sz,Object.assign({cut:(z0+z1)/2>1900&&(z1-z0)<1000?'frame':undefined},o));
 const ue=M.end;
-box6(0,3000,L1,U1,0,40,M.tarugi,'外周横枠 A','40×30寝かせ・3540＝3000＋540',{end:ue});
-box6(3000,W,L1,U1,0,40,M.tarugi,'外周横枠 A（継ぎ片）','540',{end:ue});
-box6(540,W,L1,U1,D-40,D,M.tarugi,'外周横枠 A','40×30寝かせ・3540＝540＋3000',{end:ue});
-box6(0,540,L1,U1,D-40,D,M.tarugi,'外周横枠 A（継ぎ片）','540',{end:ue});
+box6(0,2647.5,L1,U1,0,40,M.tarugi,'外周横枠 A（手前）','40×30寝かせ・継ぎ目はx=2647.5の下の材の真上',{end:ue});
+box6(2647.5,W,L1,U1,0,40,M.tarugi,'外周横枠 A（手前）','40×30寝かせ',{end:ue});
+box6(0,2062.5,L1,U1,D-40,D,M.tarugi,'外周横枠 A（奥）','40×30寝かせ・継ぎ目はx=2062.5の下の材の真上',{end:ue});
+box6(2062.5,W,L1,U1,D-40,D,M.tarugi,'外周横枠 A（奥）','40×30寝かせ',{end:ue});
 box6(0,40,L1,U1,40,D-40,M.tarugi,'外周縦枠 C','2560',{end:ue});
 box6(W-40,W,L1,U1,40,D-40,M.tarugi,'外周縦枠 C','2560',{end:ue});
-RAILS.forEach((c,i)=>{const cut=i%2?500:3040;
-  box6(40,cut,L1,U1,c-20,c+20,M.tarugi,'横通し材 B（中心 '+c+'）',i%2?'460（継ぎ片）':'3000',{end:ue});
-  box6(cut,W-40,L1,U1,c-20,c+20,M.tarugi,'横通し材 B（中心 '+c+'）',i%2?'3000':'460（継ぎ片）',{end:ue});});
-for(const [z0,z1,ss] of CELLS)for(const s of ss){
-  box6(s-40,s,L1,U1,z0,z1,M.tarugi,'継ぎ目の縦つなぎ D',(z1-z0)+'mm・2片並べ（受け幅40）',{end:ue});
-  box6(s,s+40,L1,U1,z0,z1,M.tarugi,'継ぎ目の縦つなぎ D',(z1-z0)+'mm・2片並べ（受け幅40）',{end:ue});
-}
+const BJ=[892.5, 1770.0, 2355.0, 1185.0, 600.0, 2940.0];
+RAILS.forEach((c,i)=>{const j=BJ[i];
+  box6(40,j,L1,U1,c-20,c+20,M.tarugi,'横通し材 B'+(i+1)+'（z='+c+'）','継ぎ目はx='+j+'の下の材の真上',{end:ue});
+  box6(j,W-40,L1,U1,c-20,c+20,M.tarugi,'横通し材 B'+(i+1)+'（z='+c+'）','40×30寝かせ',{end:ue});});
+for(const [z0,z1] of CELLS)for(const s of SEAMS)
+  box6(s-20,s+20,L1,U1,z0,z1,M.tarugi,'合板の継ぎ目受け D（x='+s+'）',(z1-z0)+'mm・40×30',{end:ue});
 
 // ---------- 7 断熱 ----------
-for(const [z0,z1,ss] of CELLS){
-  const xs=[40,...ss.flatMap(s=>[s-40,s+40]),W-40];
-  for(let k=0;k<xs.length;k+=2)
-    box(7,xs[k]+1,xs[k+1]-1,U1-30,U1,z0+1,z1-1,M.foam,'ミラフォームλ 30',`${xs[k+1]-xs[k]}×${z1-z0}・垂木と同じ高さでぴったり`,{cut:'foam',scale:600});
-}
+const FX=[[40,890],[930,1800],[1840,2710],[2750,3500]];
+for(const [z0,z1] of CELLS)for(const [x0,x1] of FX)
+  box(7,x0+1,x1-1,U1-30,U1,z0+1,z1-1,M.foam,'ミラフォームλ 30',`${x1-x0}×${z1-z0}・垂木と同じ高さでぴったり`,{cut:'foam',scale:600});
 
-// ---------- 8 合板 ----------
-const PLY=[[0,820,[0,1720,W]],[820,1730,[0,810,2630,W]],[1730,D,[0,1720,W]]];
-for(const [z0,z1,xs] of PLY)for(let k=0;k<xs.length-1;k++)
-  box(8,xs[k]+1,xs[k+1]-1,U1,P1,z0+1,z1-1,M.ply,'構造用合板 15',`${xs[k+1]-xs[k]}×${z1-z0}・ビス35 @150`,{cut:'ply',scale:1100});
+// ---------- 8 合板（長手をz方向に張る＝90度回転） ----------
+const PCOL=[[0,910,[0,1820,D]],[910,1820,[0,820,D]],[1820,2730,[0,1820,D]],[2730,W,[0,820,D]]];
+for(const [x0,x1,zs] of PCOL)for(let k=0;k<zs.length-1;k++)
+  box(8,x0+1,x1-1,U1,P1,zs[k]+1,zs[k+1]-1,M.ply,'構造用合板 15',`${x1-x0}×${zs[k+1]-zs[k]}・長手をz方向・ビス35 @150＋床ボンド`,{cut:'ply',scale:1100});
 const seamG=new THREE.Group();groups[8].add(seamG);
 const SM=new THREE.MeshBasicMaterial({color:0xc8371e});
 const seam=(x0,x1,z0,z1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(x1-x0,12),3,Math.max(z1-z0,12)),SM);m.position.set((x0+x1)/2,P1+2,(z0+z1)/2);m.userData={zc:(z0+z1)/2};seamG.add(m)};
-seam(0,W,820,820);seam(0,W,1730,1730);seam(1720,1720,0,820);seam(810,810,820,1730);seam(2630,2630,820,1730);seam(1720,1720,1730,D);
+for(const s of [910,1820,2730])seam(s,s,0,D);
+seam(0,910,1820,1820);seam(910,1820,820,820);seam(1820,2730,1820,1820);seam(2730,W,820,820);
 
 // ---------- 9 フローリング PHFL0197（乱尺） ----------
 const LEN=[1818,1818,1818,1212,909,606];
